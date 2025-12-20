@@ -44,10 +44,10 @@ app.UseExceptionHandler(exceptionHandlerApp =>
     });
 });
 // 核心代理路由
-app.Map("/invoke/{service}/method/{**path}", async context =>
+app.Map("/s1/{service}/p/{**path}", async context =>
 {
     var request = context.Request;
-    var service = request.RouteValues["service"]?.ToString();
+    var service = request.RouteValues["s1"]?.ToString();
     if (string.IsNullOrEmpty(service))
     {
         context.Response.StatusCode = StatusCodes.Status404NotFound;
@@ -99,7 +99,7 @@ app.Map("/invoke/{service}/method/{**path}", async context =>
         app.Logger.LogError(ex,
             "Proxy request failed: {Method} {Path}{QueryString} {Protocol}",
             request.Method, request.Path, request.QueryString, request.Protocol);
-        
+
         context.Response.StatusCode = StatusCodes.Status502BadGateway;
         await context.Response.WriteAsync("Bad Gateway");
     }
