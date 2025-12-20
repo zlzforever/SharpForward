@@ -20,5 +20,6 @@ RUN cd src/SharpForward && dotnet publish -c Release -o /output
 
 FROM alpine:3.23.2 AS final
 WORKDIR /app
-COPY --from=build /output/SharpForward .
-ENTRYPOINT ["SharpForward"]
+COPY --from=build /output/publish/SharpForward .
+# COPY --from=build /output/publish/SharpForward.dSYM .
+ENTRYPOINT ["./SharpForward"]
