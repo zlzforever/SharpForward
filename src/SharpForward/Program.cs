@@ -32,7 +32,8 @@ builder.Logging.AddSimpleConsole(options =>
     options.ColorBehavior = LoggerColorBehavior.Enabled; // 启用颜色
 });
 builder.Logging.SetMinimumLevel(LogLevel.Information) // 为指定命名空间/类别设置级别
-    .AddFilter("System.Net", LogLevel.Warning); // Microsoft 所有命名空间：Warning+; // 生产环境减少日志
+    .AddFilter("System.Net", LogLevel.Warning)
+    .AddFilter("Microsoft.AspNetCore", LogLevel.Warning); // Microsoft 所有命名空间：Warning+; // 生产环境减少日志
 var app = builder.Build();
 // 中间件：异常处理
 app.UseExceptionHandler(exceptionHandlerApp =>
