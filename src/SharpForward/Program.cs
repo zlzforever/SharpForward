@@ -47,7 +47,7 @@ app.UseExceptionHandler(exceptionHandlerApp =>
 app.Map("/s1/{service}/p/{**path}", async context =>
 {
     var request = context.Request;
-    var service = request.RouteValues["s1"]?.ToString();
+    var service = request.RouteValues["service"]?.ToString();
     if (string.IsNullOrEmpty(service))
     {
         context.Response.StatusCode = StatusCodes.Status404NotFound;
@@ -64,7 +64,8 @@ app.Map("/s1/{service}/p/{**path}", async context =>
     }
 
     var path = request.RouteValues["path"];
-    var url = $"http://{service}/{path}{request.QueryString}";
+    var upstream = $"{service}/{path}{request.QueryString}";
+    var url = $"http://{upstream}";
     // 创建HttpRequestMessage
     using var requestMessage = Utils.CreateProxyRequest(context, url);
 
@@ -86,8 +87,8 @@ app.Map("/s1/{service}/p/{**path}", async context =>
         await using var responseStream = await responseMessage.Content.ReadAsStreamAsync();
         await responseStream.CopyToAsync(context.Response.Body, 81920, context.RequestAborted);
         app.Logger.LogInformation(
-            "{Method} {Path}{QueryString} {Protocol} {StatusCode} ",
-            request.Method, request.Path, request.QueryString, request.Protocol, context.Response.StatusCode);
+            "{Method} {Path}{QueryString} {Protocol} -> {Upstream} {StatusCode}",
+            request.Method, request.Path, request.QueryString, request.Protocol, upstream, context.Response.StatusCode);
     }
     catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
     {
