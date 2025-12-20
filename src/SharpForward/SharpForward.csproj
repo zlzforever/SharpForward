@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <!-- 👇 Disables server GC to reduce memory consumption -->
+        <ServerGarbageCollection>false</ServerGarbageCollection>
+        <!-- 👇 Using invariant globalization reduces app sizes -->
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- 👇 Enables always publishing as AOT -->
+        <PublishAot>true</PublishAot>
+        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+        <!-- 发布为单文件（AOT 下必须启用） -->
+        <PublishSingleFile>true</PublishSingleFile>
+        <!-- 剥离符号文件（减小体积） -->
+        <DebugType>none</DebugType>
+        <DebugSymbols>false</DebugSymbols>
+        <!-- 自包含发布（AOT 必须） -->
+        <SelfContained>true</SelfContained>
+        <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+        <!-- 移除多余依赖（可选） -->
+        <TrimMode>full</TrimMode>
+        <!-- 禁用 ReadyToRun（AOT 与 R2R 冲突） -->
+        <PublishReadyToRun>false</PublishReadyToRun>
+    </PropertyGroup>
+</Project>
