@@ -13,7 +13,7 @@ RUN apk add --no-cache \
     icu-dev \
     build-base \
     libstdc++ \
-    libgcc \
+    libgcc
 COPY . .
 RUN dotnet restore
 RUN cd src/SharpForward && dotnet publish -c Release -o /output
