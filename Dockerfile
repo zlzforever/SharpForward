@@ -1,7 +1,5 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 WORKDIR /src
-# 更新 apk 源（可选，加速安装）
-RUN apk update && apk upgrade
 
 # 安装 Native AOT 必需依赖
 RUN apk add --no-cache \
@@ -14,12 +12,18 @@ RUN apk add --no-cache \
     build-base \
     libstdc++ \
     libgcc
-COPY . .
-RUN dotnet restore
-RUN cd src/SharpForward && dotnet publish -c Release -o /output
 
-FROM alpine:3.23.2 AS final
+# 先复制项目文件并还原依赖，利用 Docker 层缓存加速后续构建
+COPY src/SharpForward/SharpForward.csproj src/SharpForward/
+RUN dotnet restore src/SharpForward/SharpForward.csproj
+
+# 复制源码并发布 Native AOT 输出
+COPY src/SharpForward/ src/SharpForward/
+RUN dotnet publish src/SharpForward/SharpForward.csproj -c Release -o /output --no-restore
+
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-alpine AS final
 WORKDIR /app
 COPY --from=build /output/SharpForward .
-# COPY --from=build /output/publish/SharpForward.dSYM .
+EXPOSE 9838
+USER $APP_UID
 ENTRYPOINT ["./SharpForward"]

@@ -1,0 +1,20 @@
+# Build output
+**/bin/
+**/obj/
+**/out/
+
+# IDE and local files
+.idea/
+.vscode/
+.DS_Store
+*.user
+*.suo
+
+# Git metadata
+.git/
+.gitignore
+.github/
+
+# Docker files
+Dockerfile
+.dockerignore
