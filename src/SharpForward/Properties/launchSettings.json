@@ -5,8 +5,7 @@
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": false,
-      "launchUrl": "todos",
-      "applicationUrl": "http://localhost:5274",
+      "applicationUrl": "http://localhost:9838",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

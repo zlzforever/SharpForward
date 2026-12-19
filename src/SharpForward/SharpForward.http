@@ -1,11 +1,7 @@
-@SharpForward_HostAddress = http://localhost:5274
+@SharpForward_HostAddress = http://localhost:9838
 
-GET {{SharpForward_HostAddress}}/todos/
-Accept: application/json
-
-###
-
-GET {{SharpForward_HostAddress}}/todos/1
-Accept: application/json
+GET {{SharpForward_HostAddress}}/healthz
 
 ###
+
+GET {{SharpForward_HostAddress}}/s1/example.com/p/api/test

@@ -24,4 +24,7 @@
         <!-- 禁用 ReadyToRun（AOT 与 R2R 冲突） -->
         <PublishReadyToRun>false</PublishReadyToRun>
     </PropertyGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="SharpForward.Tests" />
+    </ItemGroup>
 </Project>
